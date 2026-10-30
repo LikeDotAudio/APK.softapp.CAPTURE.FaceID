@@ -46,6 +46,9 @@ This is a colour-and-shape heuristic, not a trained face recogniser: the "embedd
 
 Against doctrine: the folder declares a display with no entry point (Soft Apps Law 1).
 
+## 📚 Documentation
+The wiki — principles, architecture, delivery — starts at [Documentation/README.md](Documentation/README.md).
+
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 1/1 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
 <!-- /wiki:smoke -->
