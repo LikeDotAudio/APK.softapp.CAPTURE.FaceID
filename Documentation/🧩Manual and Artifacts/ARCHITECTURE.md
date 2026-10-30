@@ -1,18 +1,17 @@
 # Architecture — CAPTURE.FaceID
 
 ## Use
-Nothing runs from this folder. The code is compiled into `apkaudio_graphics_suite` (`SCANALYZER.Like.audio/graphics_suite_rs`, Scanalyzer's local server, default port `26303`):
-- `POST /api/photo-id` — body is the image bytes → `PhotoIdentification` JSON.
-- `POST /api/face-match` — `{"hash1": u64, "hash2": u64}` → `match_score`, and `is_same_person` when ≥ 0.75.
-- CLI: `apkaudio_graphics_suite photo-id --image <file>`.
-Scanalyzer's cards show the null confidence as "rule-based — no confidence measured".
+There is nothing to build or run here. The functions this repository used to copy run inside the Scanalyzer:
+
+| Was here | Lives at (under `PODS/POD.THIN/Softapps/`) | How it runs |
+|---|---|---|
+| `face_detector.rs` | [`SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/src/face_detector.rs`](../../../../SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/src/face_detector.rs) | compiled into `apkaudio_graphics_suite` (`cargo build` / `cargo test` in `graphics_suite_rs`; server default `127.0.0.1:26303`) |
+| `photo_id.rs` | [`SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/src/photo_id.rs`](../../../../SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/src/photo_id.rs) | compiled into `apkaudio_graphics_suite` (`cargo build` / `cargo test` in `graphics_suite_rs`; server default `127.0.0.1:26303`) |
 
 ## Files
-| File | Entry points |
+| File | What it is |
 |---|---|
-| `face_detector.rs` | `FaceDetector::detect_faces(img)` — skin mask (R>95, G>40, B>20, R>G, R>B, \|R−G\|>15), clusters kept when >150 px, ≥20×20, height/width 0.8–2.0; each box hashed by `compute_face_embedding` (8×8 luminance aHash); `match_faces(h1, h2)`. |
-| `photo_id.rs` | `PhotoIdentifier::identify(img)` — runs the image analyzer and the face detector, labels portrait / document scan / line art / photograph / digital graphic by luminance, contrast and mean RGB, adds contrast, exposure, aspect and palette traits, and uses the analyzer's dHash as fingerprint. |
-| `display.json` | Launch-grid manifest (Scanalyzer `1 · Scan`, stage 10); no `app`. |
+| `display.json` | Launch-grid manifest (Scanalyzer `1 · Scan`, stage 10); no `app`. Topic `APK.audio/Gui/Display/SCANALIZER_Extractor_FaceID`, on which nothing publishes. |
+| `README.md` | The pointer. |
 
-## Data flow
-image bytes → `image` crate `DynamicImage` → `ImageAnalyzer::analyze` + `FaceDetector::detect_faces` → `PhotoIdentification` (category, traits, faces, fingerprint, `confidence: null`) → JSON. Also reachable as the symlink `SCANALYZER.Like.audio/01_CAPTURES/CAPTURE.FaceID`.
+Also reachable as the symlink `SCANALYZER.Like.audio/01_CAPTURES/CAPTURE.FaceID`.
