@@ -45,3 +45,7 @@ This is a colour-and-shape heuristic, not a trained face recogniser: the "embedd
 4. **Total functions.** Every input image yields a report; a zero-size box hashes to 0 rather than failing (`compute_face_embedding`).
 
 Against doctrine: the fixed `confidence` values (0.85 per face, 0.80–0.94 per category) are not measured, which sits against *Refusal over fabrication* (`APK:Documentation/🏛Philosophy/Doctrine/`); and the folder declares a display with no entry point (Soft Apps Law 1).
+
+<!-- wiki:smoke -->
+**Smoke test** — ✅ PASS 1/1 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
+<!-- /wiki:smoke -->
