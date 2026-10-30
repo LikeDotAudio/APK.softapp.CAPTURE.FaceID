@@ -16,10 +16,10 @@ Two Rust source files, no `Cargo.toml`. Both are byte-identical copies of files 
 
 | File | What it does |
 |---|---|
-| `face_detector.rs` | `FaceDetector::detect_faces(img)`: marks skin pixels with a fixed RGB rule (R>95, G>40, B>20, R>G, R>B, \|R−G\|>15), flood-fills 4-connected clusters, and keeps a cluster as a "face" when it has >150 pixels, is ≥20×20 and has height/width between 0.8 and 2.0. Each box gets a 64-bit average-hash of an 8×8 luminance grid (`compute_face_embedding`) and a fixed `confidence` of 0.85. Tags: `#face_detected`, `#face_count_<n>`, `#face_id_<hash>`, `#face_cluster_box_<i>_<x>_<y>`. `match_faces(h1, h2)` = 1 − Hamming distance / 64. |
-| `photo_id.rs` | `PhotoIdentifier::identify(img)`: runs `image_analyzer::ImageAnalyzer::analyze` (from `CAPTURE.Image`) and the face detector, then labels the image by threshold rules — portrait if any face, else document scan / line art / photograph / digital graphic by luminance, contrast and mean RGB — plus contrast, exposure, aspect and palette traits and the analyzer's dHash as fingerprint. Category confidences are fixed per branch (0.80–0.94). |
+| `face_detector.rs` | `FaceDetector::detect_faces(img)`: marks skin pixels with a fixed RGB rule (R>95, G>40, B>20, R>G, R>B, \|R−G\|>15), flood-fills 4-connected clusters, and keeps a cluster as a "face" when it has >150 pixels, is ≥20×20 and has height/width between 0.8 and 2.0. Each box gets a 64-bit average-hash of an 8×8 luminance grid (`compute_face_embedding`) and `confidence: null` — the size and aspect gates make a candidate, nothing measures a likelihood. Tags: `#face_detected`, `#face_count_<n>`, `#face_id_<hash>`, `#face_cluster_box_<i>_<x>_<y>`. `match_faces(h1, h2)` = 1 − Hamming distance / 64. |
+| `photo_id.rs` | `PhotoIdentifier::identify(img)`: runs `image_analyzer::ImageAnalyzer::analyze` (from `CAPTURE.Image`) and the face detector, then labels the image by threshold rules — portrait if any face, else document scan / line art / photograph / digital graphic by luminance, contrast and mean RGB — plus contrast, exposure, aspect and palette traits and the analyzer's dHash as fingerprint. `confidence` is `null`: threshold rules give a label, not a likelihood. |
 
-This is a colour-and-shape heuristic, not a trained face recogniser: the "embedding" is a perceptual hash and the confidences are constants.
+This is a colour-and-shape heuristic, not a trained face recogniser: the "embedding" is a perceptual hash, and no confidence is claimed (`null`, shown as "rule-based — no confidence measured" by Scanalyzer's cards).
 
 ### Where it is reached
 `apkaudio_graphics_suite` (Scanalyzer's local server, default `127.0.0.1:26303`):
@@ -44,7 +44,7 @@ This is a colour-and-shape heuristic, not a trained face recogniser: the "embedd
 3. **Compose, do not repeat.** Photo ID reuses the image analyzer's metrics and dHash rather than recomputing them (`photo_id.rs` → `image_analyzer::ImageAnalyzer::analyze`).
 4. **Total functions.** Every input image yields a report; a zero-size box hashes to 0 rather than failing (`compute_face_embedding`).
 
-Against doctrine: the fixed `confidence` values (0.85 per face, 0.80–0.94 per category) are not measured, which sits against *Refusal over fabrication* (`APK:Documentation/🏛Philosophy/Doctrine/`); and the folder declares a display with no entry point (Soft Apps Law 1).
+Against doctrine: the folder declares a display with no entry point (Soft Apps Law 1).
 
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 1/1 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
