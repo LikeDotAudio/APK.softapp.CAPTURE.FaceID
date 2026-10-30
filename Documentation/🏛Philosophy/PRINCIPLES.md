@@ -13,4 +13,4 @@ Both files are byte-identical copies of `SCANALYZER_SUITE/SCANALYZER.Like.audio/
 ## Where it falls short
 - It is a colour-and-shape heuristic, not face recognition, though `display.json` describes "facial recognition".
 - Soft Apps Law 1: `display.json` declares a display with no `app`; its topic `APK.audio/Gui/Display/SCANALIZER_Extractor_FaceID` carries nothing.
-- Nothing keeps the copies identical to the originals.
+- (Kept) `SCANALYZER.Like.audio/01_CAPTURES/sync_copies.py --check` (run by the root `scanalyzer.yml`) fails on any drift from the Scanalyzer originals; `--write` copies them over.

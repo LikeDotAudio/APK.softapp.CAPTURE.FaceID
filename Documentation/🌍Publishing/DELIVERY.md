@@ -8,6 +8,6 @@ No build file here. The originals compile in `SCANALYZER.Like.audio/graphics_sui
 - The source files here are copied with the Softapps tree into the WEB.Frontend-Assets and Storage-Portal (`DATABASE.server.SQL`) images and uploaded under `https://apk.audio/APK:Softapps/CAPTURE/CAPTURE.FaceID/` by the APK.audio root's `ci.yml` (`deploy.py`); nothing loads them there.
 
 ## Not automated
-Building the graphics suite; any test of detection or matching; keeping these copies identical to the originals.
+Building the graphics suite; any test of detection or matching (keeping the copies identical is `SCANALYZER.Like.audio/01_CAPTURES/sync_copies.py --check` (run by the root `scanalyzer.yml`) fails on any drift from the Scanalyzer originals; `--write` copies them over).
 
 Repository: `https://github.com/LikeDotAudio/APK.softapp.CAPTURE.FaceID`

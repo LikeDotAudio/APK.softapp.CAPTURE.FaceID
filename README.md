@@ -12,7 +12,7 @@
 ---
 
 ## ⚙️ Repository Overview
-Two Rust source files, no `Cargo.toml`. Both are byte-identical copies of files compiled into **`apkaudio_graphics_suite`** (`APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/src/`); `cargo check` of that crate passes with them.
+Two Rust source files, no `Cargo.toml`. Both are byte-identical copies of files compiled into **`apkaudio_graphics_suite`** (`APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/src/`); `cargo check` of that crate passes with them. `SCANALYZER.Like.audio/01_CAPTURES/sync_copies.py --check` (run by the root `scanalyzer.yml`) fails on any drift from the Scanalyzer originals; `--write` copies them over.
 
 | File | What it does |
 |---|---|
