@@ -1,21 +1,47 @@
 # CAPTURE.FaceID
 
-> 📷 **Capture Faceid** — Data Capture, Ingestion & Scrapers module for the  ecosystem.
+> 🔍 **Face & Photo ID Extractor** — the face-detection and photo-classification pieces of Scanalyzer's Rust graphics suite, kept as their own repository in the APK.audio Softapps suite.
 
 ---
 
 ## 🧩 Architectural Role
-* **Family**: 
-* **Category**: 
-* **Pipeline Stage**: 
+* **Family**: CAPTURE (Scanalyzer extractors)
+* **Category**: Extractor — faces and photo type in raster images
+* **Pipeline Stage**: Scanalyzer `1 · Scan`, stage `10` (from `display.json`)
 
 ---
 
 ## ⚙️ Repository Overview
-This repository is a modular, standalone component of the  Softapps suite. It operates as an independent Git repository integrated as a submodule under .
+Two Rust source files, no `Cargo.toml`. Both are byte-identical copies of files compiled into **`apkaudio_graphics_suite`** (`APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/src/`); `cargo check` of that crate passes with them.
+
+| File | What it does |
+|---|---|
+| `face_detector.rs` | `FaceDetector::detect_faces(img)`: marks skin pixels with a fixed RGB rule (R>95, G>40, B>20, R>G, R>B, \|R−G\|>15), flood-fills 4-connected clusters, and keeps a cluster as a "face" when it has >150 pixels, is ≥20×20 and has height/width between 0.8 and 2.0. Each box gets a 64-bit average-hash of an 8×8 luminance grid (`compute_face_embedding`) and a fixed `confidence` of 0.85. Tags: `#face_detected`, `#face_count_<n>`, `#face_id_<hash>`, `#face_cluster_box_<i>_<x>_<y>`. `match_faces(h1, h2)` = 1 − Hamming distance / 64. |
+| `photo_id.rs` | `PhotoIdentifier::identify(img)`: runs `image_analyzer::ImageAnalyzer::analyze` (from `CAPTURE.Image`) and the face detector, then labels the image by threshold rules — portrait if any face, else document scan / line art / photograph / digital graphic by luminance, contrast and mean RGB — plus contrast, exposure, aspect and palette traits and the analyzer's dHash as fingerprint. Category confidences are fixed per branch (0.80–0.94). |
+
+This is a colour-and-shape heuristic, not a trained face recogniser: the "embedding" is a perceptual hash and the confidences are constants.
+
+### Where it is reached
+`apkaudio_graphics_suite` (Scanalyzer's local server, default `127.0.0.1:26303`):
+- `POST /api/photo-id` — body is the image bytes → `PhotoIdentification` JSON
+- `POST /api/face-match` — `{"hash1": u64, "hash2": u64}` → `match_score`, and `is_same_person` when ≥ 0.75
+- CLI: `apkaudio_graphics_suite photo-id --image <file>`
+
+`display.json` declares topic `APK.audio/Gui/Display/SCANALIZER_Extractor_FaceID` and no `app`; nothing here publishes on the bus.
 
 ---
 
 ## 🚀 Usage & Integration
-* **Web Portal Entry**:  / 
-* **Remote Repository**: 
+* **Web Portal Entry**: none of its own (no `app` key in `display.json`); reached through Scanalyzer.Like.audio and its graphics-suite API.
+* **Remote Repository**: https://github.com/LikeDotAudio/APK.softapp.CAPTURE.FaceID
+* **Also linked as**: `SCANALYZER.Like.audio/01_CAPTURES/CAPTURE.FaceID` (symlink). To change behaviour, edit the `graphics_suite_rs/src/` copies.
+
+---
+
+## 🧭 Philosophy
+1. **Dependency-light, explainable heuristics.** Detection is an RGB rule plus connected components; matching is a 64-bit hash and a Hamming distance — no model files, every decision readable in `face_detector.rs`.
+2. **Results are tags.** Faces and categories come back as `#hashtags` and plain strings for the `.PEAK` / search index (`face_detector.rs` `face_tags`, `photo_id.rs` `detected_traits`).
+3. **Compose, do not repeat.** Photo ID reuses the image analyzer's metrics and dHash rather than recomputing them (`photo_id.rs` → `image_analyzer::ImageAnalyzer::analyze`).
+4. **Total functions.** Every input image yields a report; a zero-size box hashes to 0 rather than failing (`compute_face_embedding`).
+
+Against doctrine: the fixed `confidence` values (0.85 per face, 0.80–0.94 per category) are not measured, which sits against *Refusal over fabrication* (`APK:Documentation/🏛Philosophy/Doctrine/`); and the folder declares a display with no entry point (Soft Apps Law 1).
