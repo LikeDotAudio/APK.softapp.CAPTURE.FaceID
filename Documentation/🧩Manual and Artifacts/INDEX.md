@@ -8,5 +8,6 @@ How to use it and how it is built.
 | Page | What |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — CAPTURE.FaceID |
+| [INTERFACES.md](INTERFACES.md) | APK.softapp.CAPTURE.FaceID — interfaces and deployment |
 | [SMOKE.md](SMOKE.md) | Smoke test — CAPTURE.FaceID |
 <!-- /wiki:index -->
